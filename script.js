@@ -24,7 +24,7 @@ const products = [
   { id: 1006, code: "#1006", name: "BB L'Oréal", category: "Skincare", price: 39.99, images: ["img2/BBloreal.webp"] },
   { id: 1007, code: "#1007", name: "BB Vult FPS 60", category: "Skincare", price: 12.00, images: ["img2/BBvult.jpg"] },
   { id: 1008, code: "#1008", name: "Bioré UV", category: "Skincare", price: null, images: ["img2/bioréUV.webp"] },
-  { id: 1009, code: "#1009", name: "Carmed Coca-Cola + Carmed Sprite", category: "Lábios", price: 14.90, images: ["img2/carmedcocacola.jpg", "img2/carmedsprite.jpg"], badge: "2 FOTOS" },
+  { id: 1009, code: "#1009", name: "Carmed Coca-Cola + Carmed Sprite", category: "Lábios", price: 14.90, images: ["img2/carmedcocacola.jpeg", "img2/carmedsprite.jpeg"], badge: "2 FOTOS" },
   { id: 1010, code: "#1010", name: "Carmed Sorvete", category: "Lábios", price: 19.90, images: ["img2/carmedsorvete.webp"] },
   { id: 1011, code: "#1011", name: "Chic Hidratante", category: "Corpo & Banho", price: 24.99, images: ["img2/chichidratante.webp"] },
   { id: 1012, code: "#1012", name: "Coca-Cola Urso Polar", category: "Corpo & Banho", price: 39.90, images: ["img2/cocacolaursopolar.webp"] },
