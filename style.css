@@ -28,7 +28,7 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--black);
-  padding-bottom: calc(148px + env(safe-area-inset-bottom));
+  padding-bottom: calc(152px + env(safe-area-inset-bottom));
 }
 
 button,
@@ -37,7 +37,7 @@ input {
   touch-action: manipulation;
 }
 
-/* Cabeçalho e sumário fixo mobile-first */
+/* Cabeçalho e sumário fixo */
 .site-header {
   background: linear-gradient(135deg, #121212 0%, #2D0B4E 100%);
   color: var(--white);
@@ -49,7 +49,7 @@ input {
 }
 
 .header-container {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -97,7 +97,7 @@ input {
 }
 
 .sticky-summary {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 10px auto 0;
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -125,13 +125,6 @@ input {
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  transition: background 0.2s, color 0.2s;
-}
-
-.sticky-summary a:hover,
-.sticky-summary a:focus-visible {
-  background: var(--purple-light);
-  color: var(--white);
 }
 
 .summary-cart-btn {
@@ -150,47 +143,70 @@ input {
 
 /* Conteúdo principal */
 .container {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 16px 12px;
+  padding: 14px 12px;
 }
 
 section[id] {
-  scroll-margin-top: 138px;
+  scroll-margin-top: 142px;
 }
 
+/* Banner sem corte lateral no mobile */
 .hero-banner {
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
-  background-color: #160421;
-  margin-bottom: 12px;
-  box-shadow: 0 10px 25px rgba(59, 7, 100, 0.18);
+  background: radial-gradient(circle at top, #3B0764 0%, #12041D 100%);
+  margin-bottom: 10px;
+  box-shadow: 0 10px 24px rgba(59, 7, 100, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-banner img {
   width: 100%;
+  max-height: 320px;
+  object-fit: contain;
   display: block;
-  object-fit: cover;
-  min-height: 140px;
 }
 
+/* Promoções em faixa horizontal no celular */
 .promo-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+}
+
+.promo-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.promo-pill {
+  flex: 0 0 auto;
   background: var(--black);
   color: var(--white);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 14px;
-  font-size: 0.82rem;
   border: 1px solid var(--purple-main);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
-.promo-strip span strong {
-  color: #D8B4FE;
+.promo-pill strong {
+  color: #E9D5FF;
+}
+
+@media (min-width: 768px) {
+  .promo-strip {
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 
 /* PIX */
@@ -238,7 +254,7 @@ section[id] {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   scrollbar-width: none;
 }
 
@@ -274,7 +290,7 @@ section[id] {
 }
 
 .catalog-header h2 {
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -283,23 +299,23 @@ section[id] {
   color: var(--gray-text);
 }
 
-/* Grade de produtos */
+/* Grade contínua de produtos */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 @media (min-width: 768px) {
   .products-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
 }
 
 @media (min-width: 1024px) {
   .products-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -356,17 +372,16 @@ section[id] {
   border-radius: 6px;
 }
 
-/* Setas do carrossel com efeito de clarear */
 .carousel-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 4;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  background: rgba(18, 18, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(18, 18, 18, 0.65);
   color: var(--white);
   font-size: 1.15rem;
   font-weight: 700;
@@ -374,24 +389,15 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-.carousel-arrow.prev {
-  left: 6px;
-}
-
-.carousel-arrow.next {
-  right: 6px;
-}
+.carousel-arrow.prev { left: 6px; }
+.carousel-arrow.next { right: 6px; }
 
 .carousel-arrow:hover,
-.carousel-arrow:focus-visible,
 .carousel-arrow:active {
-  background: rgba(243, 232, 255, 0.96);
+  background: #F3E8FF;
   color: var(--purple-dark);
-  box-shadow: 0 0 14px rgba(216, 180, 254, 0.95);
-  transform: translateY(-50%) scale(1.06);
 }
 
 .product-info {
@@ -480,7 +486,6 @@ section[id] {
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid var(--purple-main);
-  box-shadow: 0 8px 20px rgba(74, 20, 140, 0.22);
 }
 
 .about-kicker {
@@ -511,7 +516,7 @@ section[id] {
   color: var(--purple-text);
 }
 
-/* Rodapé legal */
+/* Rodapé */
 .site-footer {
   margin-top: 28px;
   background: var(--black);
@@ -521,7 +526,7 @@ section[id] {
 }
 
 .footer-inner {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -548,15 +553,35 @@ section[id] {
   cursor: pointer;
 }
 
-.footer-links button:hover {
-  background: var(--purple-main);
-  color: var(--white);
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(116px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #121212;
+  color: #F3E8FF;
+  border: 1px solid var(--purple-glow);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 250;
+  white-space: nowrap;
 }
 
-/* Banner de cookies */
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Cookies */
 .cookie-banner {
   position: fixed;
-  bottom: calc(96px + env(safe-area-inset-bottom));
+  bottom: calc(108px + env(safe-area-inset-bottom));
   left: 12px;
   right: 12px;
   max-width: 760px;
@@ -573,12 +598,9 @@ section[id] {
   justify-content: space-between;
   gap: 10px;
   font-size: 0.83rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.cookie-banner.hidden {
-  display: none;
-}
+.cookie-banner.hidden { display: none; }
 
 .cookie-link {
   background: none;
@@ -586,7 +608,6 @@ section[id] {
   color: var(--purple-glow);
   text-decoration: underline;
   cursor: pointer;
-  font-size: 0.83rem;
 }
 
 .cookie-accept {
@@ -614,12 +635,10 @@ section[id] {
   display: none;
 }
 
-.cart-bar.visible {
-  display: block;
-}
+.cart-bar.visible { display: block; }
 
 .cart-bar-inner {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -628,10 +647,7 @@ section[id] {
   gap: 10px;
 }
 
-.cart-summary {
-  flex: 1;
-  min-width: 210px;
-}
+.cart-summary { flex: 1; min-width: 210px; }
 
 .promo-progress-text {
   font-size: 0.78rem;
@@ -663,10 +679,7 @@ section[id] {
   gap: 10px;
 }
 
-.totals strong {
-  font-size: 1.15rem;
-  color: var(--purple-dark);
-}
+.totals strong { font-size: 1.15rem; color: var(--purple-dark); }
 
 .discount-badge {
   font-size: 0.75rem;
@@ -686,13 +699,8 @@ section[id] {
 }
 
 @media (max-width: 600px) {
-  .cart-actions {
-    width: 100%;
-  }
-
-  .btn-whatsapp {
-    flex: 1;
-  }
+  .cart-actions { width: 100%; }
+  .btn-whatsapp { flex: 1; }
 }
 
 .btn-clear {
@@ -703,7 +711,6 @@ section[id] {
   color: var(--gray-text);
   border-radius: 10px;
   font-weight: 600;
-  font-size: 0.86rem;
   cursor: pointer;
 }
 
@@ -727,25 +734,19 @@ section[id] {
   display: none;
   align-items: flex-end;
   justify-content: center;
-  padding: 0;
   z-index: 300;
 }
 
-.modal-backdrop.open {
-  display: flex;
-}
+.modal-backdrop.open { display: flex; }
 
 @media (min-width: 640px) {
-  .modal-backdrop {
-    align-items: center;
-    padding: 16px;
-  }
+  .modal-backdrop { align-items: center; padding: 16px; }
 }
 
 .modal-card {
   background: var(--white);
   border-radius: 22px 22px 0 0;
-  max-width: 460px;
+  max-width: 480px;
   width: 100%;
   max-height: 88dvh;
   overflow-y: auto;
@@ -753,9 +754,7 @@ section[id] {
 }
 
 @media (min-width: 640px) {
-  .modal-card {
-    border-radius: 20px;
-  }
+  .modal-card { border-radius: 20px; }
 }
 
 .order-art {
@@ -767,28 +766,48 @@ section[id] {
 
 .order-art img {
   width: 100%;
-  max-height: 120px;
-  object-fit: cover;
+  max-height: 110px;
+  object-fit: contain;
   border-radius: 12px;
   margin-bottom: 10px;
 }
 
-.order-art h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.25rem;
-}
+.order-art h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; }
 
-.order-body {
-  padding: 18px calc(18px + env(safe-area-inset-bottom));
-}
+.order-body { padding: 18px calc(18px + env(safe-area-inset-bottom)); }
 
 .order-items {
-  max-height: 190px;
+  max-height: 220px;
   overflow-y: auto;
   font-size: 0.9rem;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 10px;
+}
+
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .order-row {
@@ -815,14 +834,9 @@ section[id] {
   color: #374151;
 }
 
-.legal-text p {
-  margin-bottom: 10px;
-}
+.legal-text p { margin-bottom: 10px; }
 
-.modal-buttons {
-  display: flex;
-  gap: 8px;
-}
+.modal-buttons { display: flex; gap: 8px; }
 
 .modal-buttons button {
   flex: 1;
@@ -834,7 +848,5 @@ section[id] {
   border: none;
 }
 
-.btn-close-modal {
-  background: #E5E7EB;
-  color: var(--black);
+.btn-close-modal { background: #E5E7EB; color: var(--black); 
 }
